@@ -1,0 +1,6 @@
+dataset,source,records,start_date,end_date,missing_values
+mortgage_rates,FRED API,1357,2000-01-07,2025-12-31,0
+consumer_price_index,FRED API,312,2000-01-01,2025-12-01,1
+unemployment_rate,FRED API,312,2000-01-01,2025-12-01,1
+housing_starts,FRED API,312,2000-01-01,2025-12-01,0
+zillow_us_home_values,Zillow CSV,310,2000-03-31,2025-12-31,0

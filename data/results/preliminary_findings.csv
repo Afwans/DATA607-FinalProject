@@ -1,0 +1,10 @@
+metric,value
+Starting home value,122463.2223083486
+Ending home value,361856.0333778591
+Nominal home value growth (%),195.4813915207509
+Real home value growth (%),54.9770357728204
+Average mortgage rate (%),5.186033870967742
+Minimum mortgage rate (%),2.684
+Maximum mortgage rate (%),8.515
+Pearson correlation: annual rate change vs growth,0.36202397735128095
+Spearman correlation: annual rate change vs growth,0.3109527280643467
