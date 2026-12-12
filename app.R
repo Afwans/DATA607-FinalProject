@@ -80,7 +80,7 @@ ui <- page_navbar(title='Housing Analytics',fillable=FALSE,
    tags$li(tags$a('Housing starts',href='https://fred.stlouisfed.org/series/HOUST')))),
    card(card_header('OSEMN framework'),tags$ol(tags$li('Obtain: FRED API and Zillow CSV'),tags$li('Scrub: monthly alignment and missing data'),tags$li('Explore: trends and correlations'),tags$li('Model: regression and distributed lags'),tags$li('Interpret: financing costs and limitations')))),
   card(card_header('Limitations'),tags$ul(tags$li('Observational associations are not causal.'),tags$li('ZHVI measures typical values, not transaction prices.'),tags$li('National data conceal regional differences.'),tags$li('Residual autocorrelation and mixed stationarity results remain.'),tags$li('October 2025 CPI and unemployment were interpolated.'),tags$li('Financing estimates exclude actual household incomes and other ownership costs.'))),
-  card(card_header('Processed research dataset'),downloadButton('download_data','Download CSV'),br(),DTOutput('data_table')),p('Mohd Afwan Shaikh | CUNY SPS | DATA 607')))
+  card(card_header('Processed research dataset'),DTOutput('data_table')),p('Mohd Afwan Shaikh | CUNY SPS | DATA 607')))
 
 server <- function(input,output,session) {
  filtered <- reactive(housing |> filter(year(date)>=input$date_range[1],year(date)<=input$date_range[2]))
@@ -105,6 +105,5 @@ server <- function(input,output,session) {
  output$power_plot <- renderPlotly({req(input$budget>0,input$years);r<-seq(0,15,.25);m<-r/1200;n<-as.numeric(input$years)*12;loan<-ifelse(m==0,input$budget*n,input$budget*(1-(1+m)^(-n))/m);line_chart(r,loan/(1-input$down/100),'Illustrative home value','$',color='#059669',xlab='Mortgage rate (%)')})
  observeEvent(input$reset,{updateNumericInput(session,'price',value=round(latest$home_value));updateSliderInput(session,'rate',value=round(latest$mortgage_rate,2));updateSliderInput(session,'down',value=20);updateSelectInput(session,'years',selected='30');updateSliderInput(session,'income_share',value=28);updateNumericInput(session,'budget',value=2000)})
  output$data_table <- renderDT({housing |> select(date,home_value,mortgage_rate,home_growth_yoy,inflation_yoy,unemployment_rate,housing_starts,monthly_payment,required_annual_income) |> make_table() |> formatRound(c('home_value','mortgage_rate','home_growth_yoy','inflation_yoy','unemployment_rate','monthly_payment','required_annual_income'),2)})
- output$download_data <- downloadHandler(filename=function() 'US_Housing_Mortgage_2000_2025.csv',content=function(file) write_csv(housing,file))
 }
 shinyApp(ui,server)
