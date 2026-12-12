@@ -1,0 +1,380 @@
+
+---
+title: "The Relationship Between Mortgage Interest Rates and U.S. Housing Prices"
+subtitle: "A Data-Driven Analysis (2000–2025)"
+author: "Mohd Afwan Shaikh"
+date: "CUNY School of Professional Studies | DATA 607"
+output:
+  revealjs::revealjs_presentation:
+    theme: white
+    transition: slide
+    center: false
+    self_contained: true
+    slide_level: 2
+    css: presentation_style.css
+    reveal_options:
+      width: 1600
+      height: 900
+      margin: 0.04
+      slideNumber: true
+---
+
+```{r setup, include=FALSE}
+library(readr)
+library(dplyr)
+library(knitr)
+library(ggplot2)
+library(scales)
+
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  fig.align = "center"
+)
+
+housing <- read_csv(
+  "data/processed/housing_economic_data.csv",
+  show_col_types = FALSE
+)
+
+stopifnot(nrow(housing) == 310)
+
+show_figure <- function(name) {
+  knitr::include_graphics(
+    file.path("figures", paste0(name, ".png"))
+  )
+}
+
+slide_theme <- theme_minimal(base_size = 22) +
+  theme(
+    panel.grid.minor = element_blank(),
+    axis.text = element_text(color = "#334155"),
+    axis.title = element_text(
+      color = "#142B49",
+      face = "bold"
+    ),
+    legend.position = "bottom"
+  )
+```
+
+## Research Motivation
+
+### Why I Chose This Topic
+
+Buying a home has become increasingly expensive.
+
+I wanted to understand whether this is because of higher home prices, higher mortgage rates, or both.
+
+| December 2019 | December 2025 | Increase |
+|:---:|:---:|:---:|
+| **$908** | **$1,771** | **95%** |
+| Monthly payment | Monthly payment | Over six years |
+
+> Why has buying a home become so expensive?
+
+*Illustrative monthly principal and interest, with 20% down and a 30-year mortgage.*
+
+
+## Research Questions
+
+### What Did I Want to Find Out?
+
+1. Do higher mortgage rates lead to lower home value growth?
+
+2. Does the housing market respond immediately or after a few months?
+
+3. Do other economic factors affect this relationship?
+
+4. How have mortgage payments and purchasing power changed?
+
+### My Hypothesis
+
+I expected higher mortgage rates to be associated with slower housing growth.
+
+The statistical test examines whether the relationship is different from zero.
+
+
+## Data Sources
+
+### Where Did I Get My Data?
+
+| Source | Information | Format |
+|---|---|---|
+| Freddie Mac / FRED | Mortgage interest rates | JSON API |
+| Zillow | U.S. home values | CSV |
+| FRED | Inflation | JSON API |
+| FRED | Unemployment | JSON API |
+| FRED | Housing starts | JSON API |
+
+### Final Dataset
+
+- **310 monthly observations**
+- March 2000 to December 2025
+- United States housing market
+
+> Two different data source types: API and CSV.
+
+*Zillow measures typical home values rather than individual sale prices.*
+
+
+## OSEMN Methodology
+
+### How I Completed the Project
+
+| Step | What I Did |
+|---|---|
+| **Obtain** | Collected data from FRED and Zillow |
+| **Scrub** | Cleaned and combined the datasets |
+| **Explore** | Created charts and examined trends |
+| **Model** | Tested statistical relationships |
+| **Interpret** | Explained the findings and built a dashboard |
+
+> From raw data to meaningful research findings.
+
+
+
+## Data Preparation
+
+### Challenge: Different Data Frequencies
+
+- Mortgage rates were reported weekly.
+- Housing values were reported monthly.
+- The datasets could not be directly combined.
+
+### Solution: Convert Weekly Data to Monthly Data
+
+- Calculated the average mortgage rate for each month.
+- Combined all datasets using matching months.
+- Filled and flagged missing economic values.
+- Checked for duplicate dates.
+
+### Simple Example
+
+| Week 1 | Week 2 | Week 3 | Week 4 | Monthly Average |
+|:---:|:---:|:---:|:---:|:---:|
+| 6.1% | 6.3% | 6.2% | 6.4% | **6.25%** |
+
+*Illustrative example.*
+
+> Final result: 310 clean monthly observations ready for analysis.
+
+
+
+## Historical Trends
+
+```{r historical-trends, out.width="85%"}
+show_figure("03_mortgage_housing_comparison")
+```
+
+| Indicator | March 2000 | December 2025 |
+|---|---:|---:|
+| Typical home value | $122,463 | $361,856 |
+| Mortgage rate | 8.24% | 6.19% |
+
+> Home values and mortgage rates do not always move in opposite directions.
+
+
+## Inflation-Adjusted Values
+
+```{r inflation-adjusted, out.width="85%"}
+show_figure("04_nominal_vs_real_home_values")
+```
+
+| Without Inflation Adjustment | After Inflation Adjustment |
+|:---:|:---:|
+| **195.5% increase** | **55.0% increase** |
+
+> Home values increased even after accounting for inflation.
+
+
+## Statistical Analysis
+
+### Do Higher Mortgage Rates Slow Housing Growth?
+
+| Analysis | Coefficient | P-value | Result |
+|---|---:|---:|---|
+| Mortgage rates only | 2.5992 | 0.0068 | Significant |
+| With economic controls | 1.0929 | 0.2515 | Not significant |
+| Monthly changes | 0.0021 | 0.9569 | Not significant |
+
+### What Does This Mean?
+
+- The initial relationship was positive, not negative.
+- Adding other economic factors changed the results.
+- Monthly changes showed almost no immediate relationship.
+
+> No consistent evidence of a negative immediate relationship.
+
+*Statistical significance threshold: 0.05. Three of five models shown.*
+
+
+## Time-Series Analysis
+
+### Does the Housing Market Respond Later?
+
+```{r lag-analysis, out.width="80%"}
+show_figure("14_lag_regression_coefficients")
+```
+
+| Delay | Observed Relationship |
+|---|---|
+| 3 months | Possible negative relationship |
+| 4 months | Possible negative relationship |
+
+> The evidence was not strong enough to confirm a delayed relationship after additional statistical testing.
+
+
+## Model Validation
+
+### How Did I Check My Results?
+
+I trained the models using data before 2022 and
+tested them on 48 months of data from 2022 to 2025.
+
+| Model | RMSE | MAE |
+|---|---:|---:|
+| Economic baseline | 0.1991 | 0.1349 |
+| With mortgage information | 0.1965 | 0.1437 |
+| Persistence model | 0.2012 | 0.1384 |
+
+**Lower values indicate smaller prediction errors.**
+
+> Adding mortgage information did not consistently improve the predictions.
+
+*Evaluation used observed economic information, not live forecasts.*
+
+
+## Financing Costs
+
+### How Much More Expensive Is Buying a Home?
+
+```{r financing-costs, out.width="80%"}
+show_figure("17_historical_mortgage_payments")
+```
+
+| December 2019 | December 2025 | Increase |
+|:---:|:---:|:---:|
+| $908 | $1,771 | **$863 per month** |
+
+Higher home values contributed approximately **58%** of the increase.
+
+Higher mortgage rates contributed approximately **42%**.
+
+*Illustrative principal and interest. Contributions are an arithmetic breakdown, not causal estimates.*
+
+
+## Purchasing Power
+
+### Same Budget, Different Home
+
+Monthly mortgage budget: **$2,000**
+
+```{r purchasing-power, fig.width=13, fig.height=4.8, out.width="85%"}
+power <- data.frame(
+  rate = factor(
+    c("3%", "5%", "7%"),
+    levels = c("3%", "5%", "7%")
+  ),
+  value = c(592973, 465704, 375769)
+)
+
+ggplot(
+  power,
+  aes(x = rate, y = value, fill = rate)
+) +
+  geom_col(width = 0.55) +
+  geom_text(
+    aes(label = dollar(value)),
+    vjust = -0.5,
+    size = 7,
+    fontface = "bold",
+    color = "#142B49"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "#0D9488",
+      "#2563EB",
+      "#D97706"
+    ),
+    guide = "none"
+  ) +
+  scale_y_continuous(
+    labels = label_dollar(
+      scale = 0.001,
+      suffix = "K"
+    ),
+    expand = expansion(mult = c(0, 0.18))
+  ) +
+  labs(
+    x = "Mortgage Interest Rate",
+    y = "Home Purchase Budget"
+  ) +
+  slide_theme
+```
+
+> A rate increase from 3% to 7% reduces purchasing power by 36.6%.
+
+*30-year fixed mortgage, 20% down, principal and interest only.*
+
+
+## Shiny Dashboard
+
+### Exploring the Research Interactively
+
+The dashboard allows users to:
+
+- Explore historical mortgage rates and home values.
+- View statistical and time-series results.
+- Compare housing affordability over time.
+- Calculate monthly mortgage payments.
+- Download and explore the research data.
+
+### Live Demonstration
+
+**Change the mortgage rate from 3% to 7% and compare the results.**
+
+Additional project feature: presentation slides generated directly from R.
+
+
+## Conclusions
+
+### What Did I Learn?
+
+- Higher mortgage rates do not always correspond to lower home value growth.
+- A delayed relationship is possible but remains uncertain.
+- Other economic factors matter.
+- Higher mortgage rates reduce purchasing power.
+
+### Limitations
+
+- National data may hide regional differences.
+- Statistical relationships do not prove causation.
+- Mortgage calculations exclude taxes and insurance.
+
+> Higher mortgage rates do not guarantee lower home values, but they make borrowing more expensive.
+
+
+## References
+
+### Data Sources
+
+- [Freddie Mac - Mortgage Rates](https://fred.stlouisfed.org/series/MORTGAGE30US)
+- [Zillow Research - Housing Data](https://www.zillow.com/research/data/)
+- [FRED - Consumer Price Index](https://fred.stlouisfed.org/series/CPIAUCSL)
+- [FRED - Unemployment Rate](https://fred.stlouisfed.org/series/UNRATE)
+- [FRED - Housing Starts](https://fred.stlouisfed.org/series/HOUST)
+
+### Statistical References
+
+- Newey and West (1987) - Robust statistical inference.
+- Holm (1979) - Multiple hypothesis testing.
+
+### Project Deliverables
+
+R scripts, datasets, research report, presentation and Shiny dashboard.
+
+### Thank You!
+
+**Questions and Discussion**
+

@@ -1,0 +1,36 @@
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+.env
+# Credentials
+.Renviron
+.env
+.env.*
+
+# RStudio local files
+.RData
+.Rhistory
+.Ruserdata
+.Rproj.user/
+rsconnect/
+
+# Backup files
+*backup*
+*Backup*
+*BACKUP*
+*_With_Notes.Rmd
+*.bak
+*.old
+*.tmp
+*~
+
+# Testing files
+00_Test_FRED_API.R
+
+# Private presentation materials
+DATA607_Presentation_Study_Guide.docx
+
+# Operating system files
+Thumbs.db
+.DS_Store

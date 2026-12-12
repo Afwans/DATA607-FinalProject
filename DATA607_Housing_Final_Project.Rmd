@@ -1,0 +1,232 @@
+---
+title: "The Relationship Between Mortgage Interest Rates and U.S. Housing Prices:
+  A Data-Driven Analysis (2000–2025)"
+author: "Mohd Afwan Shaikh | CUNY School of Professional Studies | DATA 607"
+output:
+  pdf_document:
+    toc: true
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+    self_contained: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=TRUE, message=FALSE, warning=FALSE, fig.align='center', out.width='95%')
+library(tidyverse)
+library(knitr)
+library(scales)
+result <- function(name) read_csv(file.path('data/results', paste0(name,'.csv')), show_col_types=FALSE)
+show_table <- function(x) knitr::kable(x, digits=4)
+figure <- function(name) knitr::include_graphics(file.path('figures',paste0(name,'.png')))
+h <- read_csv('data/processed/housing_economic_data.csv',show_col_types=FALSE) |> arrange(date)
+a <- read_csv('data/processed/housing_affordability_data.csv',show_col_types=FALSE) |> arrange(date)
+stopifnot(nrow(h)==310, !anyDuplicated(h$date), identical(h$date,a$date))
+first <- slice_head(a,n=1)
+last <- slice_tail(a,n=1)
+r <- result('regression_coefficients')
+lags <- result('lag_regression_results')
+```
+
+# Abstract
+
+This study examines the relationship between mortgage interest rates and typical U.S. home values using 310 monthly observations from March 2000 through December 2025. Data from the Federal Reserve Economic Data (FRED) API and Zillow CSV files are integrated using the OSEMN framework. Exploratory analysis, regression with heteroskedasticity and autocorrelation consistent (HAC) inference, lag analysis and chronological evaluation are combined with mortgage financing scenarios. The contemporaneous relationship is sensitive to model specification. Negative monthly associations at three to four months are suggestive but do not survive multiple-testing correction. Financing calculations show a substantial increase in monthly principal and interest since 2019. These findings distinguish observed market associations from the mechanical effect of borrowing rates on financing costs.
+
+# Motivation and research questions
+
+Housing is a major household expense. Although higher mortgage rates mechanically increase the cost of financing a fixed loan, observed home values also reflect supply, demand and broader economic conditions. This project investigates whether historical national data support a simple inverse relationship between rates and housing growth.
+
+1. Are mortgage rate changes associated with annual or monthly home value growth?
+2. Does the association appear with a delay?
+3. How do results vary across economic specifications and historical periods?
+4. How have illustrative financing costs and purchasing power changed?
+
+For regression, the null hypothesis is that the mortgage rate change coefficient equals zero; the alternative is that it differs from zero. Statistical associations are not interpreted as causal effects.
+
+# Obtain: data sources
+
+| Source | Series | Format |
+|---|---|---|
+| Freddie Mac via FRED | MORTGAGE30US | JSON API, weekly |
+| BLS via FRED | CPIAUCSL | JSON API, monthly |
+| BLS via FRED | UNRATE | JSON API, monthly |
+| Census/HUD via FRED | HOUST | JSON API, monthly |
+| Zillow | National ZHVI, smoothed and seasonally adjusted | CSV, monthly |
+
+ZHVI measures typical home values rather than observed transaction prices. Housing starts are a seasonally adjusted annual rate in thousands of units. Acquisition uses `01_Data_Acquisition.R`; the API key is stored outside version control.
+
+```{r acquisition}
+show_table(result('acquisition_summary'))
+```
+
+# Scrub: preprocessing and validation
+
+Weekly mortgage rates are averaged within calendar months. Dates are standardized to the first day of each month and joined to the national Zillow series. October 2025 CPI and unemployment observations are linearly interpolated using adjacent observations and flagged. This is retrospective preprocessing, not a real-time forecasting procedure.
+
+Monthly and annual home value growth are computed as percentage changes. Mortgage rate changes are measured in percentage points. Real home values are expressed in December 2025 dollars using CPI. Initial missing growth and lag values are expected because prior observations are unavailable.
+
+```{r quality}
+show_table(result('imputation_report'))
+show_table(result('data_quality_report'))
+```
+
+# Explore: historical patterns
+
+```{r trends, fig.cap='Historical mortgage rates and typical home values.'}
+figure('03_mortgage_housing_comparison')
+```
+
+Typical home values increased from `r dollar(first$home_value)` to `r dollar(last$home_value)`, a nominal increase of `r round(100*(last$home_value/first$home_value-1),1)`%. The series includes the housing crisis, subsequent recovery and pandemic-era appreciation.
+
+```{r real, fig.cap='Nominal and inflation-adjusted home values.'}
+figure('04_nominal_vs_real_home_values')
+```
+
+```{r summary}
+show_table(result('descriptive_statistics'))
+show_table(result('economic_period_summary'))
+```
+
+The economic periods are analyst-defined descriptive groupings, not official recession dates.
+
+```{r scatter, fig.cap='Annual mortgage rate changes and annual home value growth.'}
+figure('06_mortgage_housing_scatter')
+```
+
+```{r correlations, fig.cap='Pearson correlations among economic variables.'}
+figure('07_correlation_heatmap')
+```
+
+# Model: statistical analysis
+
+Four annual-growth OLS specifications use 298 complete monthly observations: mortgage changes alone, then inflation, then unemployment and housing starts growth, and finally economic-period indicators. A monthly-growth specification uses 308 observations and includes lagged home growth and monthly economic changes. Annual models use Newey-West HAC lag 12 and the monthly model uses lag 6. Overlapping annual changes motivate serial-correlation-aware inference.
+
+```{r coefficients}
+show_table(r |> filter(term %in% c('mortgage_change_yoy','mortgage_change_mom')))
+show_table(result('model_comparison'))
+```
+
+```{r coefficient_plot, fig.cap='Annual mortgage rate coefficients with HAC confidence intervals.'}
+figure('09_regression_coefficients')
+```
+
+The unadjusted annual coefficient is positive (approximately 2.60, p = 0.0068). Adding inflation or broader economic controls weakens the evidence in Models 2 and 3. Model 4 again shows a positive association. These differences illustrate specification sensitivity rather than a causal increase in home values from higher rates. Annual and monthly model fit statistics should not be directly compared because their outcomes differ.
+
+## Diagnostics and sensitivity
+
+```{r diagnostics}
+show_table(result('regression_diagnostics'))
+show_table(result('multicollinearity_vif'))
+show_table(result('hac_sensitivity'))
+show_table(result('imputation_sensitivity'))
+```
+
+```{r residuals, fig.cap='Residual autocorrelation diagnostics.'}
+figure('12_residual_autocorrelation')
+```
+
+HAC inference does not remove residual dependence or solve omitted-variable bias. Economic controls may themselves respond to mortgage rates. Results are descriptive conditional associations.
+
+# Model: time-series and lag analysis
+
+Individual monthly mortgage change lags from zero through twelve months are evaluated on a common sample of 297 observations. Pointwise HAC intervals are supplemented by Holm-adjusted p-values to account for multiple testing.
+
+```{r lag_table}
+show_table(lags |> select(lag_months,estimate,std_error,p_value,conf_low,conf_high,adjusted_p_value))
+```
+
+```{r lag_plot, fig.cap='Individual lag estimates and pointwise confidence intervals.'}
+figure('14_lag_regression_coefficients')
+```
+
+The three- and four-month coefficients are approximately -0.135 and -0.150. Their unadjusted p-values are approximately 0.037 and 0.027, but Holm-adjusted p-values are approximately 0.441 and 0.356. Thus the delayed negative pattern is exploratory, not confirmed evidence of a particular response delay.
+
+## Distributed lag model and chronological evaluation
+
+```{r distributed}
+show_table(result('distributed_lag_joint_test'))
+show_table(result('distributed_lag_coefficient_sum'))
+show_table(result('stationarity_tests'))
+```
+
+```{r distributed_plot, fig.cap='Distributed lag model estimates.'}
+figure('15_distributed_lag_model')
+```
+
+```{r prediction}
+show_table(result('time_series_prediction_metrics'))
+```
+
+```{r prediction_plot, fig.cap='Chronological holdout evaluation.'}
+figure('16_time_series_evaluation')
+```
+
+The 48-month holdout compares an economic baseline, a mortgage lag model and persistence. The mortgage lag model slightly improves RMSE relative to the economic baseline but worsens MAE. Evaluation uses observed economic controls and is conditional rather than a live forecasting experiment. Mixed stationarity findings and residual dependence limit interpretation.
+
+# Interpret: housing financing costs
+
+For home value $V$, down payment fraction $d$, monthly interest rate $i$ and loan duration $n$ months, the fixed monthly principal-and-interest payment is
+
+$$M=V(1-d)\frac{i}{1-(1+i)^{-n}}.$$
+
+At zero interest, $M=V(1-d)/n$. Historical scenarios assume 20% down and 360 monthly payments. Illustrative annual income is $12M/0.28$; it is not an observed household income or a loan approval threshold.
+
+```{r affordability}
+show_table(a |> slice(c(1,n())) |> select(date,home_value,mortgage_rate,down_payment,monthly_payment,real_monthly_payment,required_annual_income))
+show_table(result('affordability_long_term_comparison'))
+```
+
+```{r payment_plot, fig.cap='Nominal and real monthly principal-and-interest payments.'}
+figure('17_historical_mortgage_payments')
+```
+
+December 2025 illustrative monthly principal and interest is `r dollar(last$monthly_payment)`, with a down payment of `r dollar(last$down_payment)` and an illustrative annual income threshold of `r dollar(last$required_annual_income)`.
+
+```{r decomposition}
+show_table(result('mortgage_payment_decomposition'))
+```
+
+```{r decomposition_plot, fig.cap='Arithmetic decomposition of the 2019–2025 payment increase.'}
+figure('22_payment_change_decomposition')
+```
+
+Monthly payments increased approximately 95% from December 2019 to December 2025. The arithmetic decomposition attributes approximately 57.6% of the increase to home value changes and 42.4% to mortgage rate changes. These are scenario contributions, not causal estimates.
+
+```{r purchasing, fig.cap='Purchasing power under a fixed monthly payment budget.'}
+figure('21_mortgage_purchasing_power')
+```
+
+Holding the monthly budget, loan term and down payment percentage fixed, higher mortgage rates reduce the home value that can be financed. This mechanical result is distinct from predicting actual market prices.
+
+# Interactive dashboard and additional techniques
+
+The accompanying `app.R` provides six Shiny tabs covering historical trends, statistical analysis, time series, affordability, an interactive mortgage calculator and downloadable research data. Native Plotly is used for interactive charts. The project also applies HAC inference, multiple-testing adjustment and chronological holdout evaluation. These techniques are candidates for the course's additional-feature requirement; their eligibility depends on which techniques were covered in class.
+
+# Limitations
+
+National aggregates conceal regional differences. ZHVI is smoothed and is not a transaction-price measure. Observational regressions cannot establish causality; omitted variables, reverse relationships, residual dependence and mixed stationarity remain concerns. The interpolation of October 2025 observations uses future information relative to that month. The financing scenarios exclude property taxes, insurance, PMI, HOA fees and closing costs, and do not measure affordability relative to actual household income. The historical dataset ends in December 2025 and does not represent current market conditions.
+
+# Conclusion
+
+The historical evidence does not establish a stable inverse contemporaneous relationship between mortgage rate changes and national home value growth. The lag analysis suggests a possible delayed negative association, but individual results do not survive multiple-testing correction. In contrast, the financing calculations clearly demonstrate how higher rates increase payments and reduce purchasing power for a fixed budget. Rising home values and borrowing costs together explain the arithmetic increase in illustrative payments since 2019. Future research could examine regional variation, actual household incomes and stronger causal identification strategies.
+
+# Reproducibility
+
+Run the numbered scripts in order from the project root to regenerate the outputs. Acquisition requires a FRED API key in `.Renviron`; subsequent scripts and this report use local project data. Preserve the acquired snapshots because public series may be revised. The report can be rendered without an API key using `rmarkdown::render("DATA607_Housing_Final_Project.Rmd")`. Launch the dashboard using `shiny::runApp('.')`.
+
+```{r session}
+sessionInfo()
+```
+
+# References
+
+- Freddie Mac, [30-Year Fixed Rate Mortgage Average in the United States](https://fred.stlouisfed.org/series/MORTGAGE30US), via FRED.
+- Zillow Research, [Housing Data](https://www.zillow.com/research/data/).
+- U.S. Bureau of Labor Statistics, [Consumer Price Index](https://fred.stlouisfed.org/series/CPIAUCSL) and [Unemployment Rate](https://fred.stlouisfed.org/series/UNRATE), via FRED.
+- U.S. Census Bureau and HUD, [Housing Starts](https://fred.stlouisfed.org/series/HOUST), via FRED.
+- Federal Reserve Bank of St. Louis, [FRED API documentation](https://fred.stlouisfed.org/docs/api/fred/).
+- Newey, W. K., & West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. *Econometrica*, 55(3), 703–708.
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2), 65–70.
