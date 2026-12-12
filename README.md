@@ -343,3 +343,16 @@ GitHub: [Afwans](https://github.com/Afwans)
 ---
 
 Academic research project | Fall 2026
+
+## Data Availability
+
+Government economic datasets are included in this repository.
+
+Certain third-party raw and processed datasets are retained
+locally as a precaution regarding redistribution permissions.
+
+To regenerate these datasets, configure your FRED API key
+and execute the data acquisition and preprocessing scripts
+as described in the reproduction instructions.
+
+Historical source data may be revised by the original providers.
