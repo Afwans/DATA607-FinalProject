@@ -328,7 +328,7 @@ The dashboard allows users to:
 - Explore financing costs and home purchasing power.
 - Compare housing affordability over time.
 - Calculate monthly mortgage payments.
-- Download and explore the research data.
+- Evaluate mortgage scenarios using household income and savings.
 
 ### Live Demonstration
 
@@ -369,10 +369,6 @@ Additional project feature: presentation slides generated directly from R.
 
 - Newey and West (1987) - Robust statistical inference.
 - Holm (1979) - Multiple hypothesis testing.
-
-### Project Deliverables
-
-R scripts, datasets, research report, presentation and Shiny dashboard.
 
 ### Thank You!
 
