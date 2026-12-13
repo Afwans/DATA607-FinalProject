@@ -380,20 +380,3 @@ tinytex::install_tinytex()
 
 LaTeX is not required for the HTML report,
 Reveal.js presentation, or Shiny dashboard.
-
-
-## PDF Generation Requirements
-
-The PDF research report requires a LaTeX distribution
-with XeLaTeX support. TinyTeX is recommended.
-
-Install TinyTeX from the R console if needed:
-
-```r
-install.packages("tinytex")
-tinytex::install_tinytex()
-```
-
-LaTeX is not required for the HTML report,
-Reveal.js presentation, or Shiny dashboard.
-
