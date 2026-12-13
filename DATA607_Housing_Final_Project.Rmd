@@ -3,8 +3,6 @@ title: "The Relationship Between Mortgage Interest Rates and U.S. Housing Prices
   A Data-Driven Analysis (2000–2025)"
 author: "Mohd Afwan Shaikh | CUNY School of Professional Studies | DATA 607"
 output:
-  pdf_document:
-    toc: true
   html_document:
     toc: true
     toc_float: true
@@ -12,15 +10,56 @@ output:
     code_folding: hide
     self_contained: true
     theme: flatly
+  pdf_document:
+    latex_engine: xelatex
+    fig_width: 7
+    fig_height: 4.5
+    toc: true
+geometry: margin=0.85in
+fontsize: 11pt
+header-includes:
+  - \usepackage{float}
+  - \usepackage{booktabs}
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE, message=FALSE, warning=FALSE, fig.align='center', out.width='95%')
+knitr::opts_chunk$set(echo = !knitr::is_latex_output(), message = FALSE, warning = FALSE, fig.align = 'center', out.width = '90%')
+if (knitr::is_latex_output()) {
+  knitr::opts_chunk$set(
+    fig.pos = 'H',
+    out.height = '0.55\\textheight',
+    out.extra = 'keepaspectratio'
+  )
+}
 library(tidyverse)
 library(knitr)
 library(scales)
 result <- function(name) read_csv(file.path('data/results', paste0(name,'.csv')), show_col_types=FALSE)
-show_table <- function(x) knitr::kable(x, digits=4)
+show_table <- function(x) {
+  names(x) <- tools::toTitleCase(
+    gsub('_', ' ', names(x), fixed = TRUE)
+  )
+
+  if (knitr::is_latex_output()) {
+    knitr::kable(
+      x,
+      format = 'latex',
+      digits = 4,
+      booktabs = TRUE,
+      longtable = FALSE
+    ) |>
+      kableExtra::kable_styling(
+        latex_options = c('scale_down', 'hold_position'),
+        font_size = 9
+      )
+  } else {
+    knitr::kable(x, digits = 4) |>
+      kableExtra::kable_styling(
+        bootstrap_options = c('striped', 'hover', 'condensed'),
+        full_width = FALSE
+      )
+  }
+}
 figure <- function(name) knitr::include_graphics(file.path('figures',paste0(name,'.png')))
 h <- read_csv('data/processed/housing_economic_data.csv',show_col_types=FALSE) |> arrange(date)
 a <- read_csv('data/processed/housing_affordability_data.csv',show_col_types=FALSE) |> arrange(date)
@@ -151,6 +190,13 @@ show_table(result('distributed_lag_joint_test'))
 show_table(result('distributed_lag_coefficient_sum'))
 show_table(result('stationarity_tests'))
 ```
+
+The joint HAC Wald test does not reject the null
+that all mortgage lag coefficients equal zero
+(p = 0.268). The sum of the coefficients is negative
+(-0.3577, p = 0.021). These tests address different
+hypotheses. The cumulative association is suggestive,
+but does not establish a robust causal relationship.
 
 ```{r distributed_plot, fig.cap='Distributed lag model estimates.'}
 figure('15_distributed_lag_model')

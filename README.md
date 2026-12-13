@@ -260,6 +260,7 @@ install.packages(c(
   "patchwork",
   "rmarkdown",
   "knitr",
+  "kableExtra",
   "revealjs",
   "shiny",
   "bslib",
