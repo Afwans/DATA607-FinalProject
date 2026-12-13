@@ -462,14 +462,6 @@ higher mortgage rates, or both.</p>
 </blockquote>
 <p><em>Illustrative monthly principal and interest, with 20% down and a
 30-year mortgage.</em></p>
-<aside class="notes">
-<p>I chose this topic because housing affordability is an important
-issue for many people.</p>
-<p>I wanted to understand how mortgage interest rates and home values
-affect the cost of buying a home.</p>
-<p>As we can see, the estimated monthly mortgage payment almost doubled
-between 2019 and 2025.</p>
-</aside>
 </section>
 <section id="research-questions" class="slide level2">
 <h2>Research Questions</h2>
@@ -487,15 +479,6 @@ months?</p></li>
 growth.</p>
 <p>The statistical test examines whether the relationship is different
 from zero.</p>
-<aside class="notes">
-<p>My project focuses on four questions.</p>
-<p>First, I wanted to see whether higher mortgage rates are associated
-with lower housing growth.</p>
-<p>Second, I wanted to see whether there is a delayed relationship.</p>
-<p>Third, I considered other economic factors.</p>
-<p>Finally, I examined how these changes affect the cost of buying a
-home.</p>
-</aside>
 </section>
 <section id="data-sources" class="slide level2">
 <h2>Data Sources</h2>
@@ -547,14 +530,6 @@ home.</p>
 </blockquote>
 <p><em>Zillow measures typical home values rather than individual sale
 prices.</em></p>
-<aside class="notes">
-<p>I collected data from two main sources.</p>
-<p>FRED provided mortgage rates and other economic information through
-an API.</p>
-<p>Zillow provided housing values through a CSV file.</p>
-<p>After combining the datasets, I had 310 monthly observations covering
-approximately 26 years.</p>
-</aside>
 </section>
 <section id="osemn-methodology" class="slide level2">
 <h2>OSEMN Methodology</h2>
@@ -592,15 +567,6 @@ approximately 26 years.</p>
 <blockquote>
 <p>From raw data to meaningful research findings.</p>
 </blockquote>
-<aside class="notes">
-<p>I followed the OSEMN data science workflow.</p>
-<p>First, I collected the data.</p>
-<p>Next, I cleaned and combined it.</p>
-<p>Then, I explored the data using charts.</p>
-<p>After that, I performed statistical analysis.</p>
-<p>Finally, I interpreted the results and created an interactive
-dashboard.</p>
-</aside>
 </section>
 <section id="data-preparation" class="slide level2">
 <h2>Data Preparation</h2>
@@ -644,18 +610,6 @@ Weekly Data to Monthly Data</h3>
 <blockquote>
 <p>Final result: 310 clean monthly observations ready for analysis.</p>
 </blockquote>
-<aside class="notes">
-<p>One challenge I faced was that mortgage rates were reported weekly,
-while housing values were reported monthly.</p>
-<p>To solve this problem, I calculated the average mortgage rate for
-each month.</p>
-<p>For example, if we have four weekly mortgage rates, we calculate
-their average to get one monthly value.</p>
-<p>This allowed me to combine all the datasets using matching
-months.</p>
-<p>I also handled missing values and checked for duplicate dates.</p>
-<p>Finally, I had 310 monthly observations ready for analysis.</p>
-</aside>
 </section>
 <section id="historical-trends" class="slide level2">
 <h2>Historical Trends</h2>
@@ -685,15 +639,6 @@ months.</p>
 <p>Home values and mortgage rates do not always move in opposite
 directions.</p>
 </blockquote>
-<aside class="notes">
-<p>This chart shows how mortgage rates and housing values changed over
-time.</p>
-<p>Home values increased substantially over the research period.</p>
-<p>Mortgage rates experienced several periods of increase and
-decrease.</p>
-<p>An important observation is that higher mortgage rates do not always
-correspond to lower home values.</p>
-</aside>
 </section>
 <section id="inflation-adjusted-values" class="slide level2">
 <h2>Inflation-Adjusted Values</h2>
@@ -715,15 +660,6 @@ correspond to lower home values.</p>
 <blockquote>
 <p>Home values increased even after accounting for inflation.</p>
 </blockquote>
-<aside class="notes">
-<p>Money loses purchasing power over time because of inflation.</p>
-<p>Without adjusting for inflation, home values increased by
-approximately 196 percent.</p>
-<p>After adjusting for inflation, the increase was approximately 55
-percent.</p>
-<p>This means that home values increased beyond the general increase in
-consumer prices.</p>
-</aside>
 </section>
 <section id="statistical-analysis" class="slide level2">
 <h2>Statistical Analysis</h2>
@@ -770,19 +706,6 @@ Rates Slow Housing Growth?</h3>
 </blockquote>
 <p><em>Statistical significance threshold: 0.05. Three of five models
 shown.</em></p>
-<aside class="notes">
-<p>I used regression analysis to test the relationship between mortgage
-rates and housing growth.</p>
-<p>A p-value below 0.05 is considered statistically significant in this
-analysis.</p>
-<p>The first model showed a significant positive relationship.</p>
-<p>However, after including inflation, unemployment and housing
-construction, the relationship was no longer statistically significant
-in that model.</p>
-<p>The monthly model also showed very little immediate relationship.</p>
-<p>Other model specifications produced different results, so the
-relationship is not consistent.</p>
-</aside>
 </section>
 <section id="time-series-analysis" class="slide level2">
 <h2>Time-Series Analysis</h2>
@@ -811,18 +734,6 @@ Respond Later?</h3>
 <p>The evidence was not strong enough to confirm a delayed relationship
 after additional statistical testing.</p>
 </blockquote>
-<aside class="notes">
-<p>Housing markets may take time to respond to changes in mortgage
-rates.</p>
-<p>I tested delays ranging from zero to twelve months.</p>
-<p>A possible negative relationship appeared after three and four
-months.</p>
-<p>However, because I tested multiple delays, I performed an additional
-statistical correction.</p>
-<p>After that correction, the individual results were no longer
-statistically significant.</p>
-<p>Therefore, I cannot confidently confirm a delayed relationship.</p>
-</aside>
 </section>
 <section id="model-validation" class="slide level2">
 <h2>Model Validation</h2>
@@ -862,19 +773,6 @@ predictions.</p>
 </blockquote>
 <p><em>Evaluation used observed economic information, not live
 forecasts.</em></p>
-<aside class="notes">
-<p>I wanted to check whether mortgage rate information helped improve
-predictions.</p>
-<p>I trained the models using older data and tested them using newer
-data.</p>
-<p>RMSE and MAE are two ways of measuring prediction errors.</p>
-<p>Lower numbers mean smaller errors.</p>
-<p>Adding mortgage information improved one measure slightly but made
-the other measure worse.</p>
-<p>This means the improvement was not consistent.</p>
-<p>I also performed additional statistical checks that are explained in
-my final report.</p>
-</aside>
 </section>
 <section id="financing-costs" class="slide level2">
 <h2>Financing Costs</h2>
@@ -903,18 +801,6 @@ the increase.</p>
 <strong>42%</strong>.</p>
 <p><em>Illustrative principal and interest. Contributions are an
 arithmetic breakdown, not causal estimates.</em></p>
-<aside class="notes">
-<p>This chart shows how estimated monthly mortgage payments changed over
-time.</p>
-<p>Between December 2019 and December 2025, the monthly payment
-increased from approximately 908 dollars to 1,771 dollars.</p>
-<p>I also separated the increase into two parts.</p>
-<p>Approximately 58 percent was associated with higher home values in
-the calculation.</p>
-<p>The remaining 42 percent was associated with higher mortgage
-rates.</p>
-<p>Both factors contributed to the increase in financing costs.</p>
-</aside>
 </section>
 <section id="purchasing-power" class="slide level2">
 <h2>Purchasing Power</h2>
@@ -926,16 +812,6 @@ rates.</p>
 </blockquote>
 <p><em>30-year fixed mortgage, 20% down, principal and interest
 only.</em></p>
-<aside class="notes">
-<p>This was one of the most interesting findings from my project.</p>
-<p>Imagine someone has a monthly mortgage budget of 2,000 dollars.</p>
-<p>At a 3 percent interest rate, they could finance a home worth
-approximately 593,000 dollars.</p>
-<p>At a 7 percent interest rate, they could finance a home worth
-approximately 376,000 dollars.</p>
-<p>Their monthly budget remains the same, but their purchasing power
-decreases by approximately 37 percent.</p>
-</aside>
 </section>
 <section id="shiny-dashboard" class="slide level2">
 <h2>Shiny Dashboard</h2>
@@ -954,16 +830,6 @@ Interactively</h3>
 results.</strong></p>
 <p>Additional project feature: presentation slides generated directly
 from R.</p>
-<aside class="notes">
-<p>I also created an interactive Shiny dashboard.</p>
-<p>Instead of reading the entire research report, users can explore the
-data themselves.</p>
-<p>One useful feature is the mortgage calculator.</p>
-<p>I can enter a home value, mortgage rate, down payment and loan
-duration.</p>
-<p>I will demonstrate how changing the interest rate affects the monthly
-payment.</p>
-</aside>
 </section>
 <section id="conclusions" class="slide level2">
 <h2>Conclusions</h2>
@@ -985,18 +851,6 @@ growth.</li>
 <p>Higher mortgage rates do not guarantee lower home values, but they
 make borrowing more expensive.</p>
 </blockquote>
-<aside class="notes">
-<p>The main conclusion is that the relationship between mortgage rates
-and housing values is more complicated than I initially expected.</p>
-<p>I did not find consistent evidence that higher rates were associated
-with lower housing growth.</p>
-<p>However, I found a clear mathematical relationship between higher
-mortgage rates and lower purchasing power.</p>
-<p>The study has limitations because it uses national data and does not
-establish causation.</p>
-<p>Overall, both home values and mortgage rates are important when
-understanding housing affordability.</p>
-</aside>
 </section>
 <section id="references" class="slide level2">
 <h2>References</h2>
@@ -1023,14 +877,6 @@ Starts</a></li>
 dashboard.</p>
 <h3 id="thank-you">Thank You!</h3>
 <p><strong>Questions and Discussion</strong></p>
-<aside class="notes">
-<p>These are the main data sources and statistical references used in my
-research.</p>
-<p>The project includes reproducible R scripts, datasets, a research
-report and an interactive dashboard.</p>
-<p>Thank you for listening.</p>
-<p>I am happy to answer any questions.</p>
-</aside>
 </section>
     </div>
   </div>

@@ -150,23 +150,25 @@ not be interpreted as proof of causation.
 
 ## Interactive Shiny Dashboard
 
-The interactive dashboard contains six sections:
+**[Launch the Interactive Dashboard](https://mohdafwan.shinyapps.io/data607-housing-final-project/)**
 
-1. Market Overview
-2. Statistical Analysis
-3. Time Series
-4. Affordability
-5. Mortgage Calculator
-6. Data and Methodology
+The dashboard contains four interactive sections:
 
-Users can explore historical trends, statistical results,
-mortgage scenarios, and housing affordability through
-interactive visualizations.
+| Section | Features |
+|---|---|
+| Market Overview | Historical housing values, mortgage rates, monthly payments, and interactive date filtering |
+| Housing Affordability | Compare any two years from 2000 to 2025, financing costs, purchasing power, and payment decomposition |
+| Mortgage Calculator | Interactive mortgage payments, household income, available savings, monthly budget, and loan-term comparisons |
+| Data & Methodology | Data sources, acquisition methods, preprocessing, research methodology, and project documentation |
 
-The mortgage calculator supports adjustable home prices,
-interest rates, down payments, loan terms, and income assumptions.
+The mortgage calculator automatically updates the monthly budget
+based on household income and the selected income allocation.
 
-The public dashboard link will be added after deployment.
+Purchasing power considers both monthly payment capacity and
+available down payment savings.
+
+Detailed statistical and time-series analyses are available
+in the full research report and presentation.
 
 ## Project Deliverables
 
@@ -178,7 +180,14 @@ The public dashboard link will be added after deployment.
 - [Research Figures](figures/)
 - [Statistical Results](data/results/)
 
-RPubs publication links will be added after deployment.
+### Published Project Links
+
+| Deliverable | Access |
+|---|---|
+| GitHub Repository | [View Repository](https://github.com/Afwans/DATA607-FinalProject) |
+| Research Report | [View on RPubs](https://rpubs.com/AfwanS/DATA607-Housing-FinalProject) |
+| Presentation | [View on RPubs](https://rpubs.com/AfwanS/DATA607-Housing-Presentation) |
+| Interactive Dashboard | [Launch Shiny Application](https://mohdafwan.shinyapps.io/data607-housing-final-project/) |
 
 ## Project Structure
 
@@ -352,7 +361,6 @@ Certain third-party raw and processed datasets are retained
 locally as a precaution regarding redistribution permissions.
 
 To regenerate these datasets, configure your FRED API key
-and execute the data acquisition and preprocessing scripts
-as described in the reproduction instructions.
+and execute scripts 01 through 06 in order, as described in the reproduction instructions.
 
 Historical source data may be revised by the original providers.
