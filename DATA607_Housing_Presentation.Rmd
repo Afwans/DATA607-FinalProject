@@ -325,7 +325,7 @@ ggplot(
 The dashboard allows users to:
 
 - Explore historical mortgage rates and home values.
-- View statistical and time-series results.
+- Explore financing costs and home purchasing power.
 - Compare housing affordability over time.
 - Calculate monthly mortgage payments.
 - Download and explore the research data.

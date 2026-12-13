@@ -203,7 +203,7 @@ Holding the monthly budget, loan term and down payment percentage fixed, higher 
 
 # Interactive dashboard and additional techniques
 
-The accompanying `app.R` provides six Shiny tabs covering historical trends, statistical analysis, time series, affordability, an interactive mortgage calculator and downloadable research data. Native Plotly is used for interactive charts. The project also applies HAC inference, multiple-testing adjustment and chronological holdout evaluation. These techniques are candidates for the course's additional-feature requirement; their eligibility depends on which techniques were covered in class.
+The accompanying `app.R` provides four Shiny tabs: Market Overview, Housing Affordability, Mortgage Calculator, and Data & Methodology. Users can explore historical trends, compare financing costs across years, and evaluate mortgage scenarios using household income, available savings, and adjustable loan assumptions. Native Plotly is used for interactive charts. The project also applies HAC inference, multiple-testing adjustment and chronological holdout evaluation. These techniques are candidates for the course's additional-feature requirement; their eligibility depends on which techniques were covered in class.
 
 # Limitations
 
